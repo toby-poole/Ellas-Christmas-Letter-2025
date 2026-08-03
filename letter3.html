@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Night Invitation — For Ella</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            min-height: 100%;
+            font-family: 'Lora', serif;
+            background: #0f0f1a;
+            overflow-x: hidden;
+        }
+
+        /* Starry background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+                radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 40% 8%,  rgba(255,255,255,0.7) 0%, transparent 100%),
+                radial-gradient(1px 1px at 55% 60%, rgba(255,255,255,0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.8) 0%, transparent 100%),
+                radial-gradient(1px 1px at 80% 75%, rgba(255,255,255,0.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 90% 10%, rgba(255,255,255,0.7) 0%, transparent 100%),
+                radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 35% 90%, rgba(255,255,255,0.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,0.4) 0%, transparent 100%),
+                radial-gradient(2px 2px at 5%  50%, rgba(255,220,180,0.6) 0%, transparent 100%),
+                radial-gradient(2px 2px at 95% 35%, rgba(255,220,180,0.5) 0%, transparent 100%),
+                radial-gradient(2px 2px at 48% 70%, rgba(255,220,180,0.4) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Warm glow from bottom */
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            height: 40%;
+            background: radial-gradient(ellipse at 50% 100%, rgba(180,100,60,0.12) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            position: fixed;
+            top: 20px; left: 20px;
+            z-index: 100;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            padding: 10px 18px;
+            color: rgba(255,255,255,0.6);
+            font-family: 'Lora', serif;
+            font-size: 13px;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s, color 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .back-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+        /* TICKET WRAPPER */
+        .scene {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 90px 20px 60px;
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* TICKET */
+        .ticket {
+            width: 100%;
+            background: #fdf8f0;
+            border-radius: 12px;
+            box-shadow:
+                0 0 0 1px rgba(212,175,55,0.3),
+                0 30px 80px rgba(0,0,0,0.6),
+                0 0 60px rgba(212,175,55,0.08);
+            position: relative;
+            overflow: visible;
+        }
+
+        /* Gold border accent */
+        .ticket::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #d4af37, #f5e6a3, #d4af37, #b8860b);
+            z-index: -1;
+        }
+
+        /* Ticket header */
+        .ticket-header {
+            background: linear-gradient(135deg, #1a0a2e, #2d1654, #1a0a2e);
+            border-radius: 11px 11px 0 0;
+            padding: 28px 28px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ticket-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(212,175,55,0.03) 20px,
+                rgba(212,175,55,0.03) 40px
+            );
+        }
+
+        .ticket-emoji { font-size: 28px; display: block; margin-bottom: 10px; }
+
+        .ticket-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(22px, 5vw, 28px);
+            color: #f5e6a3;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            text-shadow: 0 0 20px rgba(212,175,55,0.4);
+        }
+
+        .ticket-subtitle {
+            font-size: 11px;
+            color: rgba(245,230,163,0.5);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        /* Zigzag tear line */
+        .tear {
+            display: flex;
+            align-items: center;
+            position: relative;
+            height: 24px;
+            background: #fdf8f0;
+        }
+
+        .tear::before {
+            content: '';
+            position: absolute;
+            left: -1px; right: -1px;
+            top: 0;
+            height: 100%;
+            background: linear-gradient(135deg, #1a0a2e 25%, transparent 25%) -10px 0,
+                        linear-gradient(225deg, #1a0a2e 25%, transparent 25%) -10px 0,
+                        linear-gradient(315deg, #1a0a2e 25%, transparent 25%),
+                        linear-gradient( 45deg, #1a0a2e 25%, transparent 25%);
+            background-size: 20px 24px;
+            background-color: #fdf8f0;
+        }
+
+        .tear-circle-left,
+        .tear-circle-right {
+            position: absolute;
+            width: 24px; height: 24px;
+            background: #0f0f1a;
+            border-radius: 50%;
+            top: 0;
+            z-index: 2;
+        }
+        .tear-circle-left  { left: -12px; }
+        .tear-circle-right { right: -12px; }
+
+        /* Ticket body */
+        .ticket-body {
+            padding: 24px 28px 28px;
+        }
+
+        .to-from {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed rgba(180,140,60,0.3);
+        }
+
+        .to-from-item { flex: 1; }
+
+        .tf-label {
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #b8860b;
+            margin-bottom: 4px;
+        }
+
+        .tf-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: #2a1a0a;
+            font-weight: 400;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed rgba(180,140,60,0.2);
+        }
+        .section:last-of-type { border-bottom: none; margin-bottom: 0; }
+
+        .section-title {
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #b8860b;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #3a2a1a;
+            line-height: 1.5;
+            align-items: flex-start;
+        }
+        .section-row:last-child { margin-bottom: 0; }
+
+        .row-label {
+            font-size: 11px;
+            color: #8a6a3a;
+            min-width: 80px;
+            padding-top: 2px;
+            font-style: italic;
+        }
+
+        .row-value { flex: 1; }
+
+        /* Terms */
+        .terms-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .terms-list li {
+            font-size: 13px;
+            color: #3a2a1a;
+            line-height: 1.5;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .terms-list li::before {
+            content: attr(data-num) '.';
+            position: absolute;
+            left: 0;
+            color: #b8860b;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        /* Second tear */
+        .tear2 {
+            height: 24px;
+            position: relative;
+            background: #fdf8f0;
+            margin: 0 -1px;
+        }
+        .tear2::before {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; top: 0;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(180,140,60,0.15) 25%, transparent 25%) -10px 0,
+                        linear-gradient(225deg, rgba(180,140,60,0.15) 25%, transparent 25%) -10px 0,
+                        linear-gradient(315deg, rgba(180,140,60,0.15) 25%, transparent 25%),
+                        linear-gradient( 45deg, rgba(180,140,60,0.15) 25%, transparent 25%);
+            background-size: 20px 24px;
+            background-color: #fdf8f0;
+        }
+        .tear2 .tear-circle-left  { background: #0f0f1a; }
+        .tear2 .tear-circle-right { background: #0f0f1a; }
+
+        /* RSVP section */
+        .rsvp-section {
+            padding: 24px 28px 28px;
+            background: linear-gradient(to bottom, #fffcf5, #fdf8f0);
+            border-radius: 0 0 11px 11px;
+        }
+
+        .rsvp-title {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #b8860b;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .rsvp-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Accept button */
+        .btn-accept {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2d6a4f, #40916c);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Lora', serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, font-size 0.4s ease, padding 0.4s ease;
+            box-shadow: 0 4px 20px rgba(45,106,79,0.4);
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+        .btn-accept:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 28px rgba(45,106,79,0.5);
+        }
+        .btn-accept:active { transform: scale(0.98); }
+
+        /* Decline button — fake */
+        .btn-decline {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 1px solid rgba(180,140,60,0.25);
+            border-radius: 10px;
+            color: rgba(100,80,40,0.35);
+            font-family: 'Lora', serif;
+            font-size: 14px;
+            letter-spacing: 0.04em;
+            cursor: not-allowed;
+            transition: padding 0.4s ease, font-size 0.4s ease, opacity 0.4s ease;
+            position: relative;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-decline .disabled-tag {
+            font-size: 10px;
+            opacity: 0.5;
+            margin-left: 6px;
+        }
+
+        /* ============ CONFETTI CANVAS ============ */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 200;
+            display: none;
+        }
+
+        /* ============ SUCCESS OVERLAY ============ */
+        .success-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 150;
+            background: rgba(10,20,10,0.85);
+            backdrop-filter: blur(6px);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-overlay.show { display: flex; }
+
+        .success-emoji { font-size: 64px; margin-bottom: 20px; animation: popIn 0.5s ease; }
+
+        .success-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: #f5e6a3;
+            text-shadow: 0 0 30px rgba(212,175,55,0.6);
+            animation: popIn 0.5s ease 0.1s both;
+            margin-bottom: 12px;
+        }
+
+        .success-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            color: rgba(245,230,163,0.7);
+            font-style: italic;
+            animation: popIn 0.5s ease 0.2s both;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to   { transform: scale(1);   opacity: 1; }
+        }
+
+        @media (max-width: 400px) {
+            .scene { padding: 80px 14px 50px; }
+            .ticket-body, .rsvp-section { padding: 20px 20px 24px; }
+            .ticket-header { padding: 24px 20px 20px; }
+            .to-from { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        if (localStorage.getItem('ella_verified') !== 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="success-overlay" id="success">
+        <div class="success-emoji">🎉</div>
+        <div class="success-title">YAY!!</div>
+        <div class="success-sub">See you Friday before 4 PM 💛</div>
+    </div>
+
+    <a class="back-btn" href="hub.html">← back</a>
+
+    <div class="scene">
+        <div class="ticket">
+
+            <!-- HEADER -->
+            <div class="ticket-header">
+                <span class="ticket-emoji">🎟️</span>
+                <div class="ticket-title">Official Date Night Invitation</div>
+                <div class="ticket-subtitle">Non-transferable · One night only</div>
+            </div>
+
+            <!-- TEAR LINE 1 -->
+            <div class="tear">
+                <div class="tear-circle-left"></div>
+                <div class="tear-circle-right"></div>
+            </div>
+
+            <!-- BODY -->
+            <div class="ticket-body">
+
+                <div class="to-from">
+                    <div class="to-from-item">
+                        <div class="tf-label">To</div>
+                        <div class="tf-value">My Favourite Person</div>
+                    </div>
+                    <div class="to-from-item" style="text-align:right;">
+                        <div class="tf-label">From</div>
+                        <div class="tf-value">Toby 💛</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">⏰ Time & Pickup</div>
+                    <div class="section-row">
+                        <span class="row-label">Arrival</span>
+                        <span class="row-value">Please be at mine before <strong>4:00 PM</strong> — not a minute later!</span>
+                    </div>
+                    <div class="section-row">
+                        <span class="row-label">Date</span>
+                        <span class="row-value">This Friday ✨</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📋 The Itinerary</div>
+                    <div class="section-row">
+                        <span class="row-label">Destination</span>
+                        <span class="row-value">🤫 <em>SURPRISE!</em></span>
+                    </div>
+                    <div class="section-row">
+                        <span class="row-label">Activities</span>
+                        <span class="row-value">Drinks & a delicious feast — fully dietary-approved & delicious!</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">👗 Dress Code</div>
+                    <div class="section-row">
+                        <span class="row-label">Style</span>
+                        <span class="row-value">Smart Casual / Date Night Vibe ✨</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">📜 Terms & Conditions</div>
+                    <ul class="terms-list">
+                        <li data-num="1"><strong>100% My Shout:</strong> You are strictly prohibited from touching your wallet, purse, or card. Everything is fully covered. 💳</li>
+                        <li data-num="2"><strong>No Secret Peeking:</strong> Destination and details remain a total surprise until we get there.</li>
+                        <li data-num="3"><strong>No Splitting the Bill:</strong> Any attempt to offer "half" or pay for anything will be politely but firmly rejected.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- TEAR LINE 2 -->
+            <div class="tear2">
+                <div class="tear-circle-left"></div>
+                <div class="tear-circle-right"></div>
+            </div>
+
+            <!-- RSVP -->
+            <div class="rsvp-section">
+                <div class="rsvp-title">✉️ RSVP</div>
+                <div class="rsvp-options">
+                    <button class="btn-accept" id="btn-accept">
+                        ✅ &nbsp;ACCEPTED — See you Friday before 4:00 PM!
+                    </button>
+                    <button class="btn-decline" id="btn-decline" onclick="return false;">
+                        ❌ &nbsp;Declined <span class="disabled-tag">(this option is disabled 😉)</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        emailjs.init("XT9NrnS38p-fZJkDb");
+
+        // ---- Decline grows accept, shrinks itself ----
+        let declineClicks = 0;
+        const btnAccept  = document.getElementById('btn-accept');
+        const btnDecline = document.getElementById('btn-decline');
+
+        btnDecline.addEventListener('click', () => {
+            declineClicks++;
+            const newAcceptSize  = 15 + declineClicks * 3;
+            const newDeclineSize = Math.max(10, 14 - declineClicks * 2);
+            const newAcceptPad   = 16 + declineClicks * 4;
+            const newDeclinePad  = Math.max(4, 14 - declineClicks * 2);
+
+            btnAccept.style.fontSize  = newAcceptSize + 'px';
+            btnAccept.style.padding   = newAcceptPad + 'px';
+            btnDecline.style.fontSize = newDeclineSize + 'px';
+            btnDecline.style.padding  = newDeclinePad + 'px';
+            btnDecline.style.opacity  = Math.max(0.1, 1 - declineClicks * 0.2);
+        });
+
+        // ---- Accept → confetti + success + email ----
+        btnAccept.addEventListener('click', () => {
+            sendRSVPEmail();
+            showConfetti();
+            setTimeout(() => {
+                document.getElementById('success').classList.add('show');
+            }, 400);
+        });
+
+        function sendRSVPEmail() {
+            const now = new Date();
+            emailjs.send("service_nc91o5s", "template_d1ew17p", {
+                date: now.toLocaleDateString("en-AU", { timeZone: "Australia/Brisbane" }),
+                time: now.toLocaleTimeString("en-AU", { timeZone: "Australia/Brisbane" }),
+                message: "💌 Ella ACCEPTED the date night invitation!",
+            }).then(() => console.log("✅ RSVP email sent!"))
+              .catch(err => console.error("❌ RSVP email failed:", err));
+        }
+
+        // ---- Confetti ----
+        function showConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.style.display = 'block';
+            canvas.width  = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const ctx = canvas.getContext('2d');
+
+            const colors = ['#f5e6a3','#d4af37','#40916c','#ff6b6b','#ffd166','#fff','#c77dff','#f72585'];
+            const pieces = Array.from({ length: 160 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * -canvas.height,
+                w: Math.random() * 10 + 5,
+                h: Math.random() * 5 + 3,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rotation: Math.random() * 360,
+                speed: Math.random() * 4 + 2,
+                spin: (Math.random() - 0.5) * 6,
+                drift: (Math.random() - 0.5) * 2,
+            }));
+
+            let frame;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let allDone = true;
+                pieces.forEach(p => {
+                    if (p.y < canvas.height + 20) {
+                        allDone = false;
+                        p.y += p.speed;
+                        p.x += p.drift;
+                        p.rotation += p.spin;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rotation * Math.PI / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        ctx.restore();
+                    }
+                });
+                if (!allDone) {
+                    frame = requestAnimationFrame(draw);
+                } else {
+                    canvas.style.display = 'none';
+                    cancelAnimationFrame(frame);
+                }
+            }
+            draw();
+        }
+    </script>
+</body>
+</html>
